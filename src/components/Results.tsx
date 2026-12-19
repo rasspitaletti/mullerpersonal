@@ -56,7 +56,7 @@ export default function Results() {
           <div className="max-w-[380px]">
             <p className="text-[15px] leading-[1.65] text-white/65" data-fade>{results.lead}</p>
             {!empty && (
-              <div className="mt-6 flex gap-2">
+              <div className="mt-6 hidden gap-2 md:flex">
                 <button type="button" onClick={() => by(-1)} aria-label="Anterior" className="grid h-12 w-12 place-items-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-ink"><ArrowLeft size={18} /></button>
                 <button type="button" onClick={() => by(1)} aria-label="Próximo" className="grid h-12 w-12 place-items-center rounded-full border border-white/20 transition-colors hover:bg-white hover:text-ink"><ArrowRight size={18} /></button>
               </div>
@@ -92,11 +92,11 @@ export default function Results() {
           onPointerMove={drag.onPointerMove}
           onPointerUp={drag.onPointerUp}
           onPointerLeave={drag.onPointerLeave}
-          className="mt-14 flex snap-x snap-mandatory scroll-px-[clamp(20px,4.4vw,64px)] gap-5 overflow-x-auto px-[clamp(20px,4.4vw,64px)] pb-4 [scrollbar-width:none] md:cursor-grab md:active:cursor-grabbing"
+          className="mt-14 flex flex-col gap-12 px-[clamp(20px,4.4vw,64px)] md:snap-x md:snap-mandatory md:scroll-px-[clamp(20px,4.4vw,64px)] md:flex-row md:gap-5 md:overflow-x-auto md:pb-4 md:[scrollbar-width:none] md:cursor-grab md:active:cursor-grabbing"
           data-stagger
         >
           {items.map((r) => (
-            <figure key={r.name} className="w-[84vw] shrink-0 snap-start sm:w-[460px]">
+            <figure key={r.name} className="w-full md:w-[460px] md:shrink-0 md:snap-start">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]">
                 <BeforeAfter before={r.before} after={r.after} label={r.name} className="h-full w-full" />
                 <button type="button" onClick={() => openZoom(r)} aria-label={`Ampliar ${r.name}`} className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink"><Maximize2 size={16} /></button>
